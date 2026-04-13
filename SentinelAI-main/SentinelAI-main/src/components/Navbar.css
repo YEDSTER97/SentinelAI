@@ -1,0 +1,252 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 14px 0;
+    transition: var(--transition);
+    background: transparent;
+    border-bottom: 1px solid transparent;
+}
+
+.navbar.scrolled {
+    padding: 10px 0;
+    background: transparent;
+}
+
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: none;
+    padding: 0 50px;
+}
+
+/* Three main blocks — all content-sized, space-between pushes them apart */
+.navbar-left {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-center {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-right {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-logo-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.navbar-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Nav Links Pill */
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--navbar-pill-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    padding: 6px 8px;
+    position: relative;
+    transition: var(--transition);
+}
+
+.navbar-links:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+}
+
+.navbar-indicator {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    width: 0;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-glow);
+    border-radius: var(--radius-full);
+    transition: all 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.navbar-link {
+    padding: 8px 18px;
+    border-radius: var(--radius-full);
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+    text-transform: capitalize;
+}
+
+.navbar-link:hover {
+    color: var(--text-primary);
+}
+
+.navbar-link.active {
+    color: var(--text-primary);
+}
+
+
+/* Auth Buttons Group */
+.navbar-auth {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Increased gap for separated pills */
+}
+
+/* Standalone Theme Toggle Pill */
+.nav-theme-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--navbar-pill-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.nav-theme-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+}
+
+.nav-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-signin {
+    padding: 8px 20px;
+    border-radius: var(--radius-full);
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background: var(--navbar-pill-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.btn-signin:hover {
+    background: var(--accent-dim);
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+}
+
+.btn-signup {
+    padding: 8px 22px;
+    border-radius: var(--radius-full);
+    font-size: 0.825rem;
+    font-weight: 700;
+    color: var(--bg-primary);
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    transition: var(--transition);
+    box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.btn-signup:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 6px 16px var(--accent-glow);
+    transform: translateY(-1px);
+}
+
+/* Mobile */
+.navbar-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    cursor: pointer;
+    padding: 5px;
+    margin-left: 10px;
+}
+
+.navbar-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+    transition: var(--transition);
+    border-radius: 2px;
+}
+
+@media (max-width: 1024px) {
+    .navbar-inner {
+        padding: 0 24px;
+    }
+    .navbar-left, .navbar-right {
+        flex: 1;
+    }
+}
+
+@media (max-width: 900px) {
+    .navbar-links {
+        display: none;
+    }
+
+    .navbar-toggle {
+        display: flex;
+    }
+
+    .navbar-auth {
+        display: none;
+    }
+
+    .navbar-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 20px;
+        right: 20px;
+        padding: 20px;
+        border-radius: var(--radius-lg);
+        background: var(--navbar-bg-scrolled);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border-color);
+        z-index: 2000;
+    }
+}
